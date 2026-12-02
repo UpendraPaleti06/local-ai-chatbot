@@ -8,7 +8,7 @@ SYSTEM_PROMPT = "You are a friendly, helpful assistant. Keep answers short and c
 
 def stream_reply(messages):
     """Send the whole conversation to the model and hand back its answer piece by piece."""
-    for chunk in ollama.chat(model=MODEL, messages=messages, stream=True):
+    for chunk in ollama.chat(model=MODEL, messages=messages, stream=True, keep_alive="1h"):
         yield chunk["message"]["content"]
 
 

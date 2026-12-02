@@ -23,7 +23,7 @@ while True:
 
     print("Bot: ", end="", flush=True)
     reply = ""
-    for chunk in ollama.chat(model=MODEL, messages=messages, stream=True):
+    for chunk in ollama.chat(model=MODEL, messages=messages, stream=True, keep_alive="1h"):
         piece = chunk["message"]["content"]
         print(piece, end="", flush=True)
         reply += piece
